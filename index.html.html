@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Suzzuu 💗</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e3a1b2; /* dull dusty pink */
+  font-family: 'Poppins', sans-serif;
+}
+
+.box {
+  background: #f1c6cf;
+  padding: 35px 45px;
+  border-radius: 26px;
+  box-shadow: 0 12px 28px rgba(168, 82, 105, 0.35);
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  color: #8f3f57;
+  font-size: 28px;
+}
+
+p {
+  font-size: 18px;
+  color: #7a344a;
+  min-height: 24px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  margin: 15px;
+  transition: transform 0.3s;
+}
+
+#yes {
+  background: #c86b85;
+  color: white;
+}
+
+#no {
+  background: #d89aa9;
+  color: #6b2f42;
+  position: absolute;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 18px;
+  animation: fall linear forwards;
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Suzzuu 😭🤓🫶🫶</h1>
+  <p id="type"></p>
+  <button id="yes" onclick="yesClicked()">YES 😍</button>
+  <button id="no" onmouseover="noHover()">NO 🙄</button>
+</div>
+
+<script>
+/* typing effect */
+const text = "Will you be my Valentine? 💕";
+let i = 0;
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("type").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 80);
+  }
+}
+typeText();
+
+/* NO button moves */
+function noHover() {
+  const no = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+  growYes();
+}
+
+/* YES grows */
+function growYes() {
+  const yes = document.getElementById("yes");
+  let scale = yes.dataset.scale ? parseFloat(yes.dataset.scale) : 1;
+  scale += 0.15;
+  yes.dataset.scale = scale;
+  yes.style.transform = `scale(${scale})`;
+}
+
+/* hearts */
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}
+setInterval(createHeart, 350);
+
+/* YES clicked */
+function yesClicked() {
+  document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;">
+      <h1 style="color:white;font-size:42px;">
+        Yayyy Suzzuu 😭🫶🫶<br>
+        You made me so happy 🤓💗
+      </h1>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
